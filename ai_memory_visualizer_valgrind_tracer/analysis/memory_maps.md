@@ -4,6 +4,7 @@ These memory maps outline the following topics for each of the example programs:
 - Heap allocations
 - Pointer values and aliases
 - Object lifetimes
+This report was written with the consultation of chatGPT.
 
 ## 1. Aliasing Example (`aliasing_example.c`)
 
