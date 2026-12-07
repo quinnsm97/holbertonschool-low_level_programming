@@ -11,21 +11,11 @@
 {
 	const dlistint_t *current = h;
 	int elcount = 0;
-	const int *n = &current->n;
 
-	if (n != NULL)
+	while (current != NULL)
 	{
 		elcount++;
-	}
-
-	if (current->prev != NULL)
-	{
-		elcount++;
-	}
-	
-	if (current->next != NULL)
-	{
-		elcount++;
+		current = current->next;
 	}
 
 	return (elcount);
