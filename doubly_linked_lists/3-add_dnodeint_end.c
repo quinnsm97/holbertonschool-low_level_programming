@@ -2,7 +2,8 @@
 
 /**
 * add_dnodeint_end - adds a new node at the end of a dlistint_t list
-* n: int to to be added as data
+* @head: pointer to head node of list
+* @n: int to to be added as data
 *
 * Return: address of the new element or NULL if failed
 */
