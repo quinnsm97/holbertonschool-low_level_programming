@@ -14,6 +14,7 @@ dlistint_t *insert_dnodeint_at_index(dlistint_t **h, unsigned int idx, int n)
 	unsigned int i = 0;
 	dlistint_t *current = *h;
 	dlistint_t *newnode = malloc(sizeof(dlistint_t));
+	dlistint_t *prevnode;
 
 	if (newnode == NULL || current == NULL)
 	{
@@ -22,11 +23,13 @@ dlistint_t *insert_dnodeint_at_index(dlistint_t **h, unsigned int idx, int n)
 
 	while (i < idx)
 	{
+		prevnode = current->prev;
 		current = current->next;
 		i++;
 	}
 
 	newnode = current;
+	newnode->prev = prevnode;
 	newnode->n = n;
 
 	return (newnode);
