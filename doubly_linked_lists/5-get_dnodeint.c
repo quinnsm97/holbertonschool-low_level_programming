@@ -3,7 +3,7 @@
 /**
 * get_dnodeint_at_index - returns the nth node of a dlistint_t linked list
 * @head: pointer to head node of the list
-* index: index of the node to return
+* @index: index of the node to return
 *
 * Return: address of nth node or NULL if node does not exist
 */
