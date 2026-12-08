@@ -9,12 +9,12 @@
 
 hash_table_t *hash_table_create(unsigned long int size)
 {
+	hash_table_t *table = malloc(sizeof(hash_table_t));
+
 	if (size == 0)
 	{
 		return (NULL);
 	}
-
-	hash_table_t *table = malloc(sizeof(hash_table_t));
 
 	if (table == NULL)
 	{
@@ -25,7 +25,7 @@ hash_table_t *hash_table_create(unsigned long int size)
 
 	if (table->array == NULL)
 	{
-		free(table)
+		free(table);
 		return (NULL);
 	}
 
