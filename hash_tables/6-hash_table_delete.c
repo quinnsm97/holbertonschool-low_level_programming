@@ -17,7 +17,7 @@ void hash_table_delete(hash_table_t *ht)
 	}
 
 	i = 0;
-	while (i < ht->size - 1)
+	while (i < ht->size)
 	{
 		current = ht->array[i];
 		while (current != NULL)
@@ -30,5 +30,6 @@ void hash_table_delete(hash_table_t *ht)
 		}
 		i++;
 	}
+	free(ht->array);
 	free(ht);
 }
