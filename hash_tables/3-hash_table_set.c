@@ -14,10 +14,18 @@ int hash_table_set(hash_table_t *ht, const char *key, const char *value)
 	unsigned int idx;
 	hash_node_t *current;
 	hash_node_t *newnode;
+	char *nvalue;
 
 	if (ht == NULL || key == NULL)
 	{
 		return (0);
+	}
+
+	nvalue = strdup(value);
+
+	if (nvalue == NULL)
+	{
+		return(0);
 	}
 
 	idx = key_index((unsigned const char *)key, ht->size);
@@ -27,7 +35,8 @@ int hash_table_set(hash_table_t *ht, const char *key, const char *value)
 	{
 		if (strcmp(current->key, key) == 0)
 		{
-			current->value = (char *)value;
+			free(current->value);
+			current->value = (char *)nvalue;
 			return (1);
 		}
 		current = current->next;
@@ -37,11 +46,18 @@ int hash_table_set(hash_table_t *ht, const char *key, const char *value)
 
 	if (newnode == NULL)
 	{
+		free(nvalue);
 		return (0);
 	}
 
 	newnode->key = strdup(key);
-	newnode->value = (char *)value;
+	if (newnode->key == NULL)
+	{
+		free(nvalue);
+		free(newnode);
+		return (0);
+	}
+	newnode->value = (char *)nvalue;
 
 	newnode->next = ht->array[idx];
 	ht->array[idx] = newnode;
