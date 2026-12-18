@@ -6,7 +6,7 @@ session_t *session_create(const char *id, unsigned int uid, const unsigned char 
 {
 	session_t *s;
 
-	if (id == NULL)
+	if (id == NULL || (!data && data_len > 0))
 	{
 		return (NULL);
 	}
@@ -46,7 +46,7 @@ int session_set_data(session_t *s, const unsigned char *data, size_t data_len)
 {
 	unsigned char *tmp;
 
-	if (!s)
+	if (!s || (!data && data_len > 0))
 		return 0;
 
 	if (data_len == 0) {
@@ -57,12 +57,11 @@ int session_set_data(session_t *s, const unsigned char *data, size_t data_len)
 	}
 
 	tmp = (unsigned char *)realloc(s->data, data_len);
-	s->data = tmp;
-
-	if (!s->data) {
-		s->data_len = 0;
-		return 0;
+	if (tmp == NULL)
+	{
+		return (0);
 	}
+	s->data = tmp;
 
 	memcpy(s->data, data, data_len);
 	s->data_len = data_len;
